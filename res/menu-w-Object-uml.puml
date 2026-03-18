@@ -1,0 +1,58 @@
+@startuml menu
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+skinparam shadowing false
+
+title MenuItem Hierarchy w/ Object Shown Explicity
+
+' --- Level 0: The Cosmic Superclass ---
+class "java.lang.Object" as Object {
+  + toString(): String
+}
+
+' --- Level 1: The Root ---
+class MenuItem {
+  - name: String
+  - price: double
+  + MenuItem(name: String, price: double)
+  + prepare(): void
+  + toString(): String
+}
+
+' --- Level 2: The Siblings ---
+class BeverageItem {
+  - isIced: boolean
+  + BeverageItem(name: String, price: double, isIced: boolean)
+  + prepare(): void
+  + drink(): void
+}
+
+class FoodItem {
+  - isVegan: boolean
+  + FoodItem(name: String, price: double, isVegan: boolean)
+  + prepare(): void
+  + eat(): void
+}
+
+' --- Level 3: The Leaves ---
+class EspressoDrink {
+  - numberOfShots: int
+  + EspressoDrink(name: String, price: double, isIced: boolean, numberOfShots: int)
+  + prepare(): void
+}
+
+class Pastry {
+  - requiresWarming: boolean
+  + Pastry(name: String, price: double, isVegan: boolean, requiresWarming: boolean)
+  + prepare(): void
+  + toString(): String
+}
+
+' --- Inheritance Relationships ---
+Object <|-- MenuItem
+MenuItem <|-- BeverageItem
+MenuItem <|-- FoodItem
+BeverageItem <|-- EspressoDrink
+FoodItem <|-- Pastry
+
+@enduml
